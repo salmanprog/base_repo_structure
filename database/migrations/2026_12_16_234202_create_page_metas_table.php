@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('page_metas', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('page_id')->constrained()->cascadeOnDelete();
+            $table->string('meta_key');
+            $table->longText('meta_value')->nullable();
+            $table->string('meta_type')->default('text');
+            $table->timestamps();
+
+            $table->unique(['page_id', 'meta_key']);
+            $table->index('meta_key');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('page_metas');
+    }
+};
